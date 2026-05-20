@@ -1,0 +1,41 @@
+package finalproject;
+import java.util.Date;
+
+public class AdoptionApplication {
+	private Adopter adopter;            
+    private Animal animal;              
+    private Date submissiondate;        
+    private ApplicationStatus status;
+    AdoptionApplication(Adopter adopter,Animal animal) {
+    	this.setAdopter(adopter);
+    	this.setAnimal(animal);
+    	this.submissiondate= new Date();// Παίρνει αυτόματα την τρέχουσα ημερομηνία
+        this.status = ApplicationStatus.PENDING; // Κάθε νέα αίτηση ξεκινάει ως "Εκκρεμής"
+    }
+	public Adopter getAdopter() {
+		return adopter;
+	}
+	public void setAdopter(Adopter adopter) {
+		this.adopter = adopter;
+		
+	}
+	public Animal getAnimal() {
+		return animal;
+	}
+	public void setAnimal(Animal animal) {
+		this.animal = animal;
+	}
+	public Date getSubmissiondate() {
+		return submissiondate;
+	}
+	public void setSubmissiondate(Date submissiondate) {
+		this.submissiondate = submissiondate;
+	}
+	public ApplicationStatus getStatus() {
+		return status;
+	}
+	public void setStatus(ApplicationStatus status) {
+		this.status = status;
+	}
+    
+}
