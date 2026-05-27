@@ -1,6 +1,9 @@
 package finalproject;
+import java.io.Serializable;
 
-public abstract class User {
+
+public abstract class User implements Serializable{
+	private static final long serialVersionUID = 1L;
 	private String username;
 	private int password;
 	private String name;
@@ -15,6 +18,7 @@ public abstract class User {
 		this.setPhonenumber(phonenumber);
 		this.setEmail(email);
 	}
+	//Setters και Getters των πεδίων
 	public String getUsername() {
 		return this.username;
 	}
@@ -51,6 +55,8 @@ public abstract class User {
 	public void setEmail(String email) {
 		this.email = email;
 	}
+	
+	
 	
 
 }
