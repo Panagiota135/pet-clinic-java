@@ -73,10 +73,10 @@ public class Shelter implements Serializable {
     }
 
     // Μέθοδος για την αναζήτηση χρήστη κατά το Login
-    public User loginCheck(String username, String password) {
+    public User loginCheck(String username, int password) {
         for (User u : userlist) {
             // Αν βρούμε χρήστη με αυτό το username και password
-            if (u.getUsername().equals(username) && u.getPassword().equals(password)) {
+            if (u.getUsername().equals(username) && u.getPassword()== password) {
                 return u; // Επιστρέφει το αντικείμενο του χρήστη
             }
         }
