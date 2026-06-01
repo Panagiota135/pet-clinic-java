@@ -28,8 +28,8 @@ public class ShelterStaffJFrame extends JFrame {
 	private JPanel contentPane;
 	private JTextField textField;
 	private JTextField textField_1;
-	private JTable table;
 	private JTable tableanimals;
+	private JTable tableallanimals;
 
 	/**
 	 * Launch the application.
@@ -118,19 +118,38 @@ public class ShelterStaffJFrame extends JFrame {
 		tabbedPane.addTab("All Animals", null, panelAllanimals, null);
 		panelAllanimals.setLayout(new BorderLayout(0, 0));
 		
-		JScrollPane scrollPane = new JScrollPane();
-		panelAllanimals.add(scrollPane, BorderLayout.NORTH);
+		JPanel panelallanimlas = new JPanel();
+		panelAllanimals.add(panelallanimlas, BorderLayout.NORTH);
+		panelallanimlas.setLayout(new BorderLayout(0, 0));
 		
-		table = new JTable();
-		table.setModel(new DefaultTableModel(
+		JScrollPane jscrollPaneallanimals = new JScrollPane();
+		panelAllanimals.add(jscrollPaneallanimals, BorderLayout.CENTER);
+		
+		tableallanimals = new JTable();
+		tableallanimals.setModel(new DefaultTableModel(
 			new Object[][] {
 			},
 			new String[] {
 				"ID", "Name", "Type", "Age"
 			}
 		));
-		panelAllanimals.add(table, BorderLayout.CENTER);
-
+		jscrollPaneallanimals.setViewportView(tableallanimals);
+		
+	}
+	public void populateAllAnimalsTable() {
+	    DefaultTableModel model = (DefaultTableModel) tableallanimals.getModel();
+	    model.setRowCount(0); 
+	    
+	    
+	    for (Animal animal : shelter.getAnimallist()) {
+	        Object[] rowData = {
+	            animal.getId(),
+	            animal.getName(),
+	            animal.getAnimaltype(),
+	            animal.getAge()
+	        };
+	        model.addRow(rowData); 
+	    }
 	}
 
 }

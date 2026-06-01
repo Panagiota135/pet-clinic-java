@@ -1,16 +1,22 @@
 package finalproject;
+import java.io.Serializable;
 
-public class Animal {
+public class Animal implements Serializable{
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private int id;
 	private String name;
 	private String animaltype;
 	private int age;
-	MedicalRecord m = new MedicalRecord();
-	Animal(int id,String name,String animalType,int age) {
-		setId(id);
-		setName(name);
-		setAnimaltype(animalType);
-		setAge(age);
+	MedicalRecord medicalrecord = new MedicalRecord();
+	Animal(int id,String name,String animaltype,int age) {
+		this.setId(id);
+		this.setName(name);
+		this.setAnimaltype(animaltype);
+		this.setAge(age);
+		
 	}
 	public int getId() {
 		return this.id;
@@ -35,6 +41,12 @@ public class Animal {
 	}
 	public void setAge(int age) {
 		this.age = age;
+	}
+	public MedicalRecord getMedicalrecord() {
+		return medicalrecord;
+	}
+	public void setMedicalrecord(MedicalRecord medicalrecord) {
+		this.medicalrecord = medicalrecord;
 	}
 	
  

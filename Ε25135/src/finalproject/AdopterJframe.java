@@ -32,8 +32,7 @@ public class AdopterJframe extends JFrame {
 	private Adopter currentUser;
 	private JTable animalsTable;
 	private JTable tablePets;
-
-	
+    
    	/**
 	 * Launch the application.
 	 */
@@ -56,6 +55,8 @@ public class AdopterJframe extends JFrame {
 	
 		
 	public AdopterJframe() {
+		this.shelter=shelter;
+		this.currentUser=currentUser;
 		setTitle("Adopter Window");
 		setAlwaysOnTop(true);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -75,7 +76,7 @@ public class AdopterJframe extends JFrame {
 		JPanelNorth.add(lblNewLabel);
 		
 		JComboBox comboBox = new JComboBox();
-		comboBox.setModel(new DefaultComboBoxModel(new String[] {"ALL", "DOG", "CAT", "BIRD"}));
+		comboBox.setModel(new DefaultComboBoxModel(new String[] {"ALL", "DOG", "CAT", "BIRD", "RABBIT"}));
 		JPanelNorth.add(comboBox);
 		
 		JButton btnSelect = new JButton("Select");
@@ -150,7 +151,7 @@ public class AdopterJframe extends JFrame {
 		model.setRowCount(0);
 		String selectedType = (String) comboBox.getSelectedItem();
 		for (Animal a : shelter.getAnimallist()) {
-			if (selectedType.equals("ALL")|| a.getAnimalType().toString().equals(selectedType)) {
+			if (selectedType.equals("ALL")|| a.getAnimaltype().toString().equals(selectedType)) {
 				Object[] rowData = {
 						a.getId(),
 						a.getName(),

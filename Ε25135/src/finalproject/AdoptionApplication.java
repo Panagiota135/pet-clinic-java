@@ -1,7 +1,12 @@
 package finalproject;
 import java.util.Date;
+import java.io.Serializable;
 
-public class AdoptionApplication {
+public class AdoptionApplication implements Serializable{
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private Adopter adopter;            
     private Animal animal;              
     private Date submissiondate;        

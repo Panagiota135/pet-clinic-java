@@ -13,7 +13,9 @@ public class MainJFrame extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel JPanelCenter;
-
+	private Shelter shelter;
+	
+	
 	/**
 	 * Launch the application.
 	 */
@@ -34,6 +36,7 @@ public class MainJFrame extends JFrame {
 	 * Create the frame.
 	 */
 	public MainJFrame() {
+		this.shelter=Main.myShelter;
 		setTitle("MainWindow");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 450, 300);
@@ -55,5 +58,6 @@ public class MainJFrame extends JFrame {
 		JPanelCenter.add(panel);
 
 	}
+	
 
 }

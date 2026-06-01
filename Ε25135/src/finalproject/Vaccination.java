@@ -1,7 +1,8 @@
 package finalproject;
 import java.util.Date;
+import java.io.Serializable;
 
-public class Vaccination implements MedicalEntry {
+public class Vaccination implements MedicalEntry,Serializable{
     /**
 	 * 
 	 */
@@ -9,10 +10,12 @@ public class Vaccination implements MedicalEntry {
 	private Date date;
     private String description;
     private Vet vet;
-    Vaccination(Date date,String description,Vet vet) {
+    private String vaccineType;
+    Vaccination(Date date,String description,Vet vet,String vaccineType) {
     	this.date = new Date();
     	this.description = description;
     	this.vet=vet;
+    	this.vaccineType=vaccineType;
     }
     //Υλοποιηση των μεθοδων του Interface
     @Override
@@ -27,4 +30,16 @@ public class Vaccination implements MedicalEntry {
     public Vet getVet() {
     	return this.vet;
     }
+	public String getVaccineType() {
+		return this.vaccineType;
+	}
+	public void setVaccineType(String vaccineType) {
+		this.vaccineType = vaccineType;
+	}
+    @Override
+    public String toString() {
+    	return "Vaccination: " + vaccineType + "in" + date + "by" + vet;
+    }
+    
+    
 }

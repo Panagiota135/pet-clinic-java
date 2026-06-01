@@ -1,6 +1,7 @@
 package finalproject;
+import java.io.Serializable;
 
-public class Adopter extends User{
+public class Adopter extends User implements Serializable{
 	private String address;
 	private int age;
 	private String profile;
