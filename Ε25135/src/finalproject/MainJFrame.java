@@ -1,12 +1,16 @@
 package finalproject;
 
 import java.awt.BorderLayout;
+
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.JButton;
 
 public class MainJFrame extends JFrame {
@@ -48,8 +52,25 @@ public class MainJFrame extends JFrame {
 		JButton btnShelterStaff = new JButton("ShelterStaff");
 		JPanelCenter.add(btnShelterStaff);
 		
+		
 		JButton btnVet = new JButton("Vet");
 		JPanelCenter.add(btnVet);
+		
+		btnVet.addActionListener(new ActionListener() {
+		    
+		   
+		    @Override
+		    public void actionPerformed(ActionEvent e) {
+		        
+		       
+		        System.out.println("Loading");
+		        
+		        VetJframe vetWindow = new VetJframe();
+		        vetWindow.setVisible(true);
+		        dispose(); 
+		        
+		    } 
+		}); 
 		
 		JButton btnAdopter = new JButton("Adopter");
 		JPanelCenter.add(btnAdopter);
@@ -58,6 +79,6 @@ public class MainJFrame extends JFrame {
 		JPanelCenter.add(panel);
 
 	}
-	
-
 }
+	
+	

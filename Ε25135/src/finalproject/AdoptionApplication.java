@@ -17,6 +17,8 @@ public class AdoptionApplication implements Serializable{
     	this.submissiondate= new Date();// Παίρνει αυτόματα την τρέχουσα ημερομηνία
         this.status = ApplicationStatus.PENDING; // Κάθε νέα αίτηση ξεκινάει ως "Εκκρεμής"
     }
+    
+    //Setters και Getters των πεδιων
 	public Adopter getAdopter() {
 		return adopter;
 	}

@@ -1,7 +1,10 @@
 package finalproject;
 import java.io.Serializable;
 
-public class Adopter extends User implements Serializable{
+
+public class Adopter extends User  implements Serializable{
+	private static final long serialVersionUID = 1L;
+   
 	private String address;
 	private int age;
 	private String profile;
@@ -11,6 +14,7 @@ public class Adopter extends User implements Serializable{
 		this.setAge(age);
 		this.setProfile(profile);
 	}
+	
 	public String getAddress() {
 		return this.address;
 	}

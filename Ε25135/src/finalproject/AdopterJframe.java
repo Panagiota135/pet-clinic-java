@@ -55,8 +55,7 @@ public class AdopterJframe extends JFrame {
 	
 		
 	public AdopterJframe() {
-		this.shelter=shelter;
-		this.currentUser=currentUser;
+		
 		setTitle("Adopter Window");
 		setAlwaysOnTop(true);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -76,7 +75,7 @@ public class AdopterJframe extends JFrame {
 		JPanelNorth.add(lblNewLabel);
 		
 		JComboBox comboBox = new JComboBox();
-		comboBox.setModel(new DefaultComboBoxModel(new String[] {"ALL", "DOG", "CAT", "BIRD", "RABBIT"}));
+		comboBox.setModel(new DefaultComboBoxModel(new String[] {"ALL", "DOG", "CAT", "BIRD"})); 
 		JPanelNorth.add(comboBox);
 		
 		JButton btnSelect = new JButton("Select");
