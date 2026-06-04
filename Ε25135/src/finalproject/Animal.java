@@ -8,11 +8,11 @@ public class Animal implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private int id;
 	private String name;
-	private String animaltype;
+	private  AnimalType animaltype;
 	private int age;
 
 	MedicalRecord medicalrecord = new MedicalRecord();
-	Animal(int id,String name,String animaltype,int age) {
+	Animal(int id,String name,AnimalType animaltype,int age) {
 		this.setId(id);
 		this.setName(name);
 		this.setAnimaltype(animaltype);
@@ -31,10 +31,10 @@ public class Animal implements Serializable {
 	public void setName(String name) {
 		this.name = name;
 	}
-	public String getAnimaltype() {
+	public AnimalType getAnimaltype() {
 		return animaltype;
 	}
-	public void setAnimaltype(String animaltype) {
+	public void  setAnimaltype(AnimalType animaltype) {
 		this.animaltype = animaltype;
 	}
 	public int getAge() {
@@ -51,51 +51,5 @@ public class Animal implements Serializable {
 	}
 	
  
-	private String description;
-	MedicalRecord m = new MedicalRecord();
+}	
 	
-	Animal(int id,String name, String animaltype, int age, String description){
-		this.setId(id);
-		this.setName(name);
-		this.setAnimalType(animaltype);
-		this.setAge(age);
-		this.setDescription(description);
-	}
-	//Setters και Getters της κλασης 
-	public void setId(int id) {
-		this.id=id;
-	}
-	public int getId() {
-		return this.id;
-	}
-	
-	public void setName(String name) {
-		this.name=name;
-	}
-	public String getName() {
-		return this.name;
-	}
-	
-	public void setAnimalType(String animaltype) {
-		this.animaltype=animaltype;
-	}
-	public String getAnimalType() {
-		return this.animaltype;
-	}
-	
-	public void setAge(int age) {
-		this.age=age;
-	}
-	public int getAge() {
-		return this.age;
-	}
-	
-	public void setDescription(String description) {
-		this.description=description;
-	}
-	public String getDiscription() {
-		return this.description;
-	}
-
-
-}
