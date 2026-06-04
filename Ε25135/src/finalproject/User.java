@@ -1,17 +1,15 @@
 package finalproject;
 import java.io.Serializable;
 
-
-
 public abstract class User implements Serializable{
 	private static final long serialVersionUID = 1L;
 	private String username;
-	private int password;
+	private String password;
 	private String name;
 	private String lastname;
-	private int phonenumber;
+	private String phonenumber;
 	private String email;
-	User(String username,int password,String name,String lastname,int phonenumber,String email) {
+	User(String username,String password,String name,String lastname,String phonenumber,String email) {
 		this.setUsername(username);
 		this.setPassword(password);
 		this.setName(name);
@@ -26,10 +24,10 @@ public abstract class User implements Serializable{
 	public void setUsername(String username) {
 		this.username = username;
 	}
-	public int getPassword() {
+	public String getPassword() {
 		return this.password;
 	}
-	public void setPassword(int password) {
+	public void setPassword(String  password) {
 		this.password = password;
 	}
 	public String getName() {
@@ -44,10 +42,10 @@ public abstract class User implements Serializable{
 	public void setLastname(String lastname) {
 		this.lastname = lastname;
 	}
-	public int getPhonenumber() {
+	public String getPhonenumber() {
 		return this.phonenumber;
 	}
-	public void setPhonenumber(int phonenumber) {
+	public void setPhonenumber(String phonenumber) {
 		this.phonenumber = phonenumber;
 	}
 	public String getEmail() {

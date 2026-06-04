@@ -160,18 +160,19 @@ public class Shelter implements Serializable {
     
         public void hardcodeddata() {
         // 1. Vets 
-        Vet vet1 = new Vet("vetp", 25135, "Panagiota", "Paschali", 695252, "vetp@gmail.com");
-        Vet vet2 = new Vet("vetz", 25043, "Zoi", "Daskalaki", 695353, "vetz@gmail.com");
+        Vet vet1 = new Vet("vetp", "25135", "Panagiota", "Paschali"," 695252", "vetp@gmail.com");
+        Vet vet2 = new Vet("vetz", "25043", "Zoi", "Daskalaki", "695353", "vetz@gmail.com");
         this.addUser(vet1);
         this.addUser(vet2);
         
         // 2. Shelter Staff 
-        ShelterStaff admin = new ShelterStaff("admin", 25001, "Rafailia", "Chatzi", 695151, "adminr@gmail.com");
+        ShelterStaff admin = new ShelterStaff("admin", "25001", "Rafailia", "Chatzi", "695151", "adminr@gmail.com");
         this.addUser(admin);
         
         // 3. Adopters 
-        Adopter user1 = new Adopter("user1", 5555, "Aggelos", "Moutso", 697111, "aggelos@gmail.com", "Sofokleous 256", 22, "Student");
-        Adopter user2 = new Adopter("user2", 6666, "Dimitra", "Kalogirou", 697222, "dimitra@gmail.com", "Perikleous 23", 39, "Lawyer");
+        Adopter user1 = new Adopter("user1","5555", "Aggelos", "Moutso", "697111", "aggelos@gmail.com", "Sofokleous 256", 22, "Student");
+        Adopter user2 = new Adopter("user2", "6666", "Dimitra", "Kalogirou", "697222, "dimitra@gmail.com", "Perikleous 23", 39, "Lawyer");
+ 
         this.addUser(user1);
         this.addUser(user2);    
         

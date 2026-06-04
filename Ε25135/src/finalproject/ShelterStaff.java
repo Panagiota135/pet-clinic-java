@@ -1,18 +1,13 @@
 package finalproject;
+
 import java.io.Serializable;
 
-public class ShelterStaff extends User implements Serializable{
-<<<<<<< HEAD
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+public class ShelterStaff extends User implements Serializable {
+    
+    private static final long serialVersionUID = 1L;
 
-=======
-	private static final long serialVersionUID = 1L;
->>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
-	ShelterStaff(String username,int password,String name,String lastname,int phonenumber,String email){
-		super(username,password,name,lastname,phonenumber,email);
-	}
-
+    // Public constructor που δέχεται String για password και τηλέφωνο
+    public ShelterStaff(String username, String password, String name, String lastname, String phonenumber, String email) {
+        super(username, password, name, lastname, phonenumber, email);
+    }
 }
