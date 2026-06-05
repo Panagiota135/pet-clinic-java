@@ -8,10 +8,11 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 public class Shelter implements Serializable {
+	private static final long serialVersionUID = 1L;
 	private String name;
-	private int phonenumber;
+	private String phonenumber;
 	private String address;
-	Shelter(String name, int phonenumber,String address) {
+	Shelter(String name, String phonenumber,String address) {
 		this.setName(name);
 		this.setPhonenumber(phonenumber);
 		this.setAddress(address);
@@ -23,10 +24,10 @@ public class Shelter implements Serializable {
 	public void setName(String name) {
 		this.name = name;
 	}
-	public int getPhonenumber() {
+	public String getPhonenumber() {
 		return this.phonenumber;
 	}
-	public void setPhonenumber(int phonenumber) {
+	public void setPhonenumber(String phonenumber) {
 		this.phonenumber = phonenumber;
 	}
 	public String getAddress() {
@@ -73,7 +74,7 @@ public class Shelter implements Serializable {
     }
 
     // Μέθοδος για την αναζήτηση χρήστη κατά το Login
-    public User loginCheck(String username, int password) {
+    public User loginCheck(String username, String password) {
         for (User u : userlist) {
             // Αν βρούμε χρήστη με αυτό το username και password
             if (u.getUsername().equals(username) && u.getPassword()== password) {
