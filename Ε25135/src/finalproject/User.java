@@ -65,7 +65,7 @@ public abstract class User implements Serializable{
 		if (phonenumber==null || phonenumber.trim().isEmpty()) {
 			throw new IllegalArgumentException("ο αριθμος τηλεφωνου δεν πρεπει να ειναι κενος");
 		}
-		if (!phonenumber.matches("\\^d[10]$")) {
+		if (!phonenumber.matches("\\d[10]")) {
 			throw new IllegalArgumentException("ο αριθμος θα πρεπει να εχει 10 ακριβως στοιχεια");
 		}
 		this.phonenumber = phonenumber;

@@ -1,7 +1,9 @@
 package finalproject;
 import java.util.Date;
+import java.io.Serializable;
 
-public class AdoptionApplication {
+public class AdoptionApplication implements Serializable{
+	private static final long serialVersionUID = 1L;
 	private Adopter adopter;            
     private Animal animal;              
     private Date submissiondate;        
@@ -18,6 +20,9 @@ public class AdoptionApplication {
 		return adopter;
 	}
 	public void setAdopter(Adopter adopter) {
+		if(adopter==null) {// null check για adopter
+			throw new IllegalArgumentException("ο adopter δεν μπορει να ειναι null");
+		}
 		this.adopter = adopter;
 		
 	}
@@ -25,6 +30,9 @@ public class AdoptionApplication {
 		return animal;
 	}
 	public void setAnimal(Animal animal) {
+		if(animal==null) {// null check για animal
+			throw new IllegalArgumentException("Το animal δεν μπορει να ειναι null");
+		}
 		this.animal = animal;
 	}
 	public Date getSubmissiondate() {
