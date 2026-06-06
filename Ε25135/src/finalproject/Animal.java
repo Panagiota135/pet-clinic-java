@@ -8,7 +8,7 @@ public class Animal implements Serializable {
 	private AnimalType animaltype;
 	private int age;
 	private String description;
-	MedicalRecord m = new MedicalRecord();
+	private MedicalRecord medicalrecord;
 	
 	Animal(int id,String name, AnimalType animaltype, int age, String description){
 		this.setId(id);
@@ -16,6 +16,7 @@ public class Animal implements Serializable {
 		this.setAnimalType(animaltype);
 		this.setAge(age);
 		this.setDescription(description);
+		this.medicalrecord= new MedicalRecord();//καθε ζωο εχει το δικο του medicalrecord
 	}
 	//Setters και Getters της κλασης 
 	public void setId(int id) {
@@ -64,8 +65,12 @@ public class Animal implements Serializable {
 		}
 		this.description=description;
 	}
-	public String getDiscription() {
+	public String getDescription() {
 		return this.description;
+	}
+	
+	public MedicalRecord getMedicalRecord() {
+		return this.medicalrecord;
 	}
 
 }
