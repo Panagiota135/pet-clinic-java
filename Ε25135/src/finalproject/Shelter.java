@@ -14,7 +14,7 @@ public class Shelter implements Serializable {
 	private String name;
 	private String phonenumber;
 	private String address;
-	Shelter(String name, String phonenumber,String address) {
+	public Shelter(String name, String phonenumber,String address) {
 		this.setName(name);
 		this.setPhonenumber(phonenumber);
 		this.setAddress(address);

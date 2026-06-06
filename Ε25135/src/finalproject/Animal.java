@@ -13,7 +13,7 @@ public class Animal implements Serializable {
 	private String description;
 	private MedicalRecord medicalrecord;
 	
-	Animal(int id,String name, AnimalType animaltype, int age, String description){
+	public Animal(int id,String name, AnimalType animaltype, int age, String description){
 
 		this.setId(id);
 		this.setName(name);

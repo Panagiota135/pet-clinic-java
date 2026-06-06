@@ -8,7 +8,7 @@ public class AdoptionApplication implements Serializable{
     private Animal animal;              
     private Date submissiondate;        
     private ApplicationStatus status;
-    AdoptionApplication(Adopter adopter,Animal animal) {
+    public AdoptionApplication(Adopter adopter,Animal animal) {
     	this.setAdopter(adopter);
     	this.setAnimal(animal);
     	this.submissiondate= new Date();// Παίρνει αυτόματα την τρέχουσα ημερομηνία

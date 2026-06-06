@@ -7,7 +7,7 @@ public class Vaccination implements MedicalEntry {
     private String description;
     private Vet vet;
     private String vaccineType;
-    Vaccination(Date date,String description,Vet vet,String vaccineType) {
+    public Vaccination(Date date,String description,Vet vet,String vaccineType) {
     	this.date = new Date();
     	this.description = description;
     	this.vet=vet;

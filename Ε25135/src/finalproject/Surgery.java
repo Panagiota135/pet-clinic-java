@@ -6,7 +6,7 @@ public class Surgery implements MedicalEntry{
 	 private String description;
 	 private Vet vet;
 	 private String surgeryType;
-	 Surgery(Date date,String description,Vet vet,String surgeryType) {
+	 public Surgery(Date date,String description,Vet vet,String surgeryType) {
 	    	if (description==null) {// null check για description
 	    		 throw new IllegalArgumentException("η περιγραφή δεν μπορεί να είναι κενή");
 	    	}
