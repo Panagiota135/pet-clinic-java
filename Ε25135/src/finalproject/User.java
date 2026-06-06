@@ -1,6 +1,5 @@
 package finalproject;
 import java.io.Serializable;
-
 public abstract class User implements Serializable{
 	private static final long serialVersionUID = 1L;
 	private String username;
@@ -9,7 +8,7 @@ public abstract class User implements Serializable{
 	private String lastname;
 	private String phonenumber;
 	private String email;
-	User(String username,String password,String name,String lastname,String phonenumber,String email) {
+	 public User(String username,String password,String name,String lastname,String phonenumber,String email) {
 		this.setUsername(username);
 		this.setPassword(password);
 		this.setName(name);
@@ -59,4 +58,4 @@ public abstract class User implements Serializable{
 	
 
 }
-}
+

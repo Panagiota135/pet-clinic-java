@@ -12,22 +12,22 @@ public class Main {
     private static final String FILENAME = "pet_adoption_data.ser";
 
     public static Shelter getShelter() {
-        return myShelter;
+        return getMyShelter();
     }
 
     public static void main(String[] args) {
         System.out.println("Start");
         
         // 1. Φόρτωση δεδομένων από το αρχείο
-        myShelter = Shelter.load(FILENAME);
+        setMyShelter(Shelter.load(FILENAME));
         
         // Αν δεν υπάρχει αρχείο (π.χ. πρώτη εκτέλεση), δημιουργία νέου
-        if (myShelter == null) {
+        if (getMyShelter() == null) {
             System.out.println("File not Found.");
-            myShelter = new Shelter("Frodida", 21043300, "Piraues 50");
+            setMyShelter(new Shelter("Frodida", "21043300", "Piraues 50"));
             
             // Αρχικοποίηση με τουλάχιστον 10 ζώα και 5 χρήστες 
-            myShelter.hardcodeddata(); 
+            getMyShelter().hardcodeddata(); 
         }
         
         // 2. Ανοιγμα του GUI 
@@ -44,11 +44,19 @@ public class Main {
                     @Override
                     public void windowClosing(WindowEvent e) {
                         System.out.println("Εxit");
-                        myShelter.save(FILENAME);
+                        getMyShelter().save(FILENAME);
                         System.exit(0);
                     }
                 });
             }
         });
     }
+
+	public static Shelter getMyShelter() {
+		return myShelter;
+	}
+
+	public static void setMyShelter(Shelter myShelter) {
+		Main.myShelter = myShelter;
+	}
 }

@@ -10,13 +10,13 @@ public class Animal implements Serializable {
 	private String name;
 	private  AnimalType animaltype;
 	private int age;
-
-	MedicalRecord medicalrecord = new MedicalRecord();
+    private MedicalRecord medicalrecord;
 	Animal(int id,String name,AnimalType animaltype,int age) {
 		this.setId(id);
 		this.setName(name);
 		this.setAnimaltype(animaltype);
 		this.setAge(age);
+		this.medicalrecord = new MedicalRecord();
 		
 	}
 	public int getId() {

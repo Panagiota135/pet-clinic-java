@@ -13,16 +13,16 @@ public class Shelter implements Serializable {
     private static final long serialVersionUID = 1L;
     
     private String name;
-    private int phonenumber;
+    private String phonenumber;
     private String address;
     
-    // Λίστες για την αποθήκευση των δεδομένων (private με getters/setters) [cite: 77, 78]
+    // Λίστες για την αποθήκευση των δεδομένων (private με getters/setters) 
     private ArrayList<User> userlist = new ArrayList<>();
     private ArrayList<Animal> animallist = new ArrayList<>();
     private ArrayList<AdoptionApplication> applicationlist = new ArrayList<>();
     
-    // Constructor [cite: 43]
-    public Shelter(String name, int phonenumber, String address) {
+    // Constructor 
+    public Shelter(String name, String phonenumber, String address) {
         this.setName(name);
         this.setPhonenumber(phonenumber);
         this.setAddress(address);
@@ -35,10 +35,10 @@ public class Shelter implements Serializable {
     public void setName(String name) {
         this.name = name;
     }
-    public int getPhonenumber() {
+    public String getPhonenumber() {
         return this.phonenumber;
     }
-    public void setPhonenumber(int phonenumber) {
+    public void setPhonenumber(String phonenumber) {
         this.phonenumber = phonenumber;
     }
     public String getAddress() {
@@ -48,7 +48,7 @@ public class Shelter implements Serializable {
         this.address = address;
     }
     
-    // Getters και Setters για τις λίστες [cite: 77]
+    // Getters και Setters για τις λίστες 
     public ArrayList<User> getUserlist() {
         return userlist;
     }
@@ -80,11 +80,10 @@ public class Shelter implements Serializable {
         System.out.println("User added successfully.");
     }
 
-    // Μέθοδος για την αναζήτηση χρήστη κατά το Login [cite: 14]
-    // Σημείωση: Αν το password στην κλάση User είναι String, άλλαξέ το και εδώ σε String
+    // Μέθοδος για την αναζήτηση χρήστη κατά το Login 
     public User loginCheck(String username, int password) {
         for (User u : userlist) {
-            if (u.getUsername().equals(username) && u.getPassword() == password) {
+            if (u.getUsername().equals(username) && u.getPassword().equals(password)) {
                 return u; 
             }
         }
@@ -103,7 +102,7 @@ public class Shelter implements Serializable {
         System.out.println("Animal off list.");
     }
     
-    // Μέθοδος υποβολής αίτησης υιοθεσίας [cite: 69, 70, 71]
+    // Μέθοδος υποβολής αίτησης υιοθεσίας 
     public void submitApplication(AdoptionApplication newApp) {
         for (AdoptionApplication app : applicationlist) {
             if (app.getAdopter().getUsername().equals(newApp.getAdopter().getUsername()) 
@@ -129,7 +128,7 @@ public class Shelter implements Serializable {
         System.out.println("Application approved. Other applications for this animal were rejected.");
     } 
     
-    // Μέθοδος Deserialization (Φόρτωση) [cite: 44, 53]
+    // Μέθοδος Deserialization (Φόρτωση) 
     public static Shelter load(String filename) {
         try (FileInputStream fileIn = new FileInputStream(filename);
              ObjectInputStream objectIn = new ObjectInputStream(fileIn)) {
@@ -160,19 +159,18 @@ public class Shelter implements Serializable {
     
         public void hardcodeddata() {
         // 1. Vets 
-        Vet vet1 = new Vet("vetp", "25135", "Panagiota", "Paschali"," 695252", "vetp@gmail.com");
-        Vet vet2 = new Vet("vetz", "25043", "Zoi", "Daskalaki", "695353", "vetz@gmail.com");
+        Vet vet1 = new Vet("vetp", "25135", "Panagiota", "Paschali","6952522222", "vetp@gmail.com");
+        Vet vet2 = new Vet("vetz", "25043", "Zoi", "Daskalaki", "6953533333", "vetz@gmail.com");
         this.addUser(vet1);
         this.addUser(vet2);
         
         // 2. Shelter Staff 
-        ShelterStaff admin = new ShelterStaff("admin", "25001", "Rafailia", "Chatzi", "695151", "adminr@gmail.com");
+        ShelterStaff admin = new ShelterStaff("admin", "25001", "Rafailia", "Chatzi", "6951511111", "adminr@gmail.com");
         this.addUser(admin);
         
         // 3. Adopters 
-        Adopter user1 = new Adopter("user1","5555", "Aggelos", "Moutso", "697111", "aggelos@gmail.com", "Sofokleous 256", 22, "Student");
-        Adopter user2 = new Adopter("user2", "6666", "Dimitra", "Kalogirou", "697222, "dimitra@gmail.com", "Perikleous 23", 39, "Lawyer");
- 
+        Adopter user1 = new Adopter("user1", "5555", "Aggelos", "Moutso", "6971112222", "aggelos@gmail.com", "Sofokleous 256", 22, "Student");
+        Adopter user2 = new Adopter("user2", "6666", "Dimitra", "Kalogirou", "6972223333", "dimitra@gmail.com", "Perikleous 23", 39, "Lawyer");
         this.addUser(user1);
         this.addUser(user2);    
         
