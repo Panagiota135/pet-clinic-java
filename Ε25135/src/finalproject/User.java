@@ -30,7 +30,6 @@ public abstract class User implements Serializable{
 	public String getPassword() {
 		return this.password;
 	}
-<<<<<<< HEAD
 	public void setPassword(String password) {//ελεγχος εγκυρότητας password
 		if(password==null || password.trim().isEmpty()) {
 			throw new IllegalArgumentException("το password δεν μπορει να ειναι κενο");
@@ -38,9 +37,6 @@ public abstract class User implements Serializable{
 		if(!password.matches("\\d{4,}")) {
 			throw new IllegalArgumentException("το password πρεπει να εχει τουλαχιστον 4 ψηφια");
 		}
-=======
-	public void setPassword(String  password) {
->>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
 		this.password = password;
 	}
 	public String getName() {
@@ -64,7 +60,6 @@ public abstract class User implements Serializable{
 	public String getPhonenumber() {
 		return this.phonenumber;
 	}
-<<<<<<< HEAD
 	public void setPhonenumber(String phonenumber) {// ελεγχος εγκυρότητας τηλεφωνου
 		if (phonenumber==null || phonenumber.trim().isEmpty()) {
 			throw new IllegalArgumentException("ο αριθμος τηλεφωνου δεν πρεπει να ειναι κενος");
@@ -72,9 +67,6 @@ public abstract class User implements Serializable{
 		if (!phonenumber.matches("\\d[10]")) {
 			throw new IllegalArgumentException("ο αριθμος θα πρεπει να εχει 10 ακριβως στοιχεια");
 		}
-=======
-	public void setPhonenumber(String phonenumber) {
->>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
 		this.phonenumber = phonenumber;
 	}
 	public String getEmail() {
@@ -94,4 +86,4 @@ public abstract class User implements Serializable{
 	
 
 }
-}
+

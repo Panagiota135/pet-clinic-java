@@ -14,11 +14,10 @@ public class Adopter extends User  implements Serializable{
 		this.setAge(age);
 		this.setProfile(profile);
 	}
-	
 	//setters και getters της κλασης 
 	public String getAddress() {
 		return this.address;
-	}
+		}
 	public void setAddress(String address) {// ελεγχος εγκυροτητας για διευθυνση
 		if (address==null || address.trim().isEmpty()) {
 			throw new IllegalArgumentException("η διευθυνση δεν πρεπει να ειναι κενη");

@@ -1,15 +1,7 @@
 package finalproject;
 import java.util.Date;
-import java.io.Serializable;
 
-<<<<<<< HEAD
 public class Vaccination implements MedicalEntry {
-=======
-public class Vaccination implements MedicalEntry,Serializable{
-    /**
-	 * 
-	 */
->>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
 	private static final long serialVersionUID = 1L;
 	private Date date;
     private String description;
