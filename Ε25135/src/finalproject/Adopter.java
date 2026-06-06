@@ -1,8 +1,10 @@
 package finalproject;
 import java.io.Serializable;
 
+
 public class Adopter extends User  implements Serializable{
 	private static final long serialVersionUID = 1L;
+   
 	private String address;
 	private int age;
 	private String profile;
@@ -13,7 +15,10 @@ public class Adopter extends User  implements Serializable{
 		this.setProfile(profile);
 	}
 	
+<<<<<<< HEAD
 	//setters και getters της κλασης 
+=======
+>>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
 	public String getAddress() {
 		return this.address;
 	}

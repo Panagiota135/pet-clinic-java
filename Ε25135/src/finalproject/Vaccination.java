@@ -1,15 +1,25 @@
 package finalproject;
 import java.util.Date;
+import java.io.Serializable;
 
+<<<<<<< HEAD
 public class Vaccination implements MedicalEntry {
+=======
+public class Vaccination implements MedicalEntry,Serializable{
+    /**
+	 * 
+	 */
+>>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
 	private static final long serialVersionUID = 1L;
 	private Date date;
     private String description;
     private Vet vet;
-    Vaccination(Date date,String description,Vet vet) {
+    private String vaccineType;
+    Vaccination(Date date,String description,Vet vet,String vaccineType) {
     	this.date = new Date();
     	this.description = description;
     	this.vet=vet;
+    	this.vaccineType=vaccineType;
     }
     //Υλοποιηση των μεθοδων του Interface
     @Override
@@ -30,4 +40,16 @@ public class Vaccination implements MedicalEntry {
     	}
     	return this.vet;
     }
+	public String getVaccineType() {
+		return this.vaccineType;
+	}
+	public void setVaccineType(String vaccineType) {
+		this.vaccineType = vaccineType;
+	}
+    @Override
+    public String toString() {
+    	return "Vaccination: " + vaccineType + "in" + date + "by" + vet;
+    }
+    
+    
 }
