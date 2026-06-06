@@ -15,10 +15,7 @@ public class Adopter extends User  implements Serializable{
 		this.setProfile(profile);
 	}
 	
-<<<<<<< HEAD
 	//setters και getters της κλασης 
-=======
->>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
 	public String getAddress() {
 		return this.address;
 	}
