@@ -136,16 +136,16 @@ public class Shelter implements Serializable {
     	Shelter s = new Shelter("Happy Paws","2109934560","Pracsitelous 120");
     	
     	//προσθηκη 10 διαφορετικων κατοικιδιων
-    	s.addAnimal(new Animal(289043,"John","DOG",9,"κοινωνικος και φιλικος σκυλος"));
-    	s.addAnimal(new Animal(111333,"Heathcliff","CAT",3,"μια ναζιαρικη γατουλα"));
-    	s.addAnimal(new Animal(927508,"Foxy","CAT",1,"θα αγαπησεις εμενα και το πορτοκαλι τριχωμα μου"));
-    	s.addAnimal(new Animal(333111,"Odile","CAT",1,"ενα γατακι ετοιμο για χαδια"));
-    	s.addAnimal(new Animal(543789,"George","BIRD",2,"αμα σου αρεσουν τα τραγουδια ειμαι η τελεια συντροφια"));
-    	s.addAnimal(new Animal(123456,"Lulu","RABBIT",1,"ενα χαριτομενο κουνελακι που ψαχνει το παντοτινο της σπιτι"));
-    	s.addAnimal(new Animal(123908,"Ricky","BIRD",2,"ειμαι ο Ricky το ομορφο παπαγαλακι"));
-    	s.addAnimal(new Animal(234567,"Roberto","DOG",7,"ο ιδανικος προστατης"));
-    	s.addAnimal(new Animal(908678,"Handes","DOG",4,"τρυφερος και φιλικος προς τα παιδια"));
-    	s.addAnimal(new Animal(654789,"Fivos","RABBIT",3,"το ευαισθητο κουνελι που θελει αγκαλιες"));
+    	s.addAnimal(new Animal(289043,"John",AnimalType.DOG,9,"κοινωνικος και φιλικος σκυλος"));
+    	s.addAnimal(new Animal(111333,"Heathcliff",AnimalType.CAT,3,"μια ναζιαρικη γατουλα"));
+    	s.addAnimal(new Animal(927508,"Foxy",AnimalType.CAT,1,"θα αγαπησεις εμενα και το πορτοκαλι τριχωμα μου"));
+    	s.addAnimal(new Animal(333111,"Odile",AnimalType.CAT,1,"ενα γατακι ετοιμο για χαδια"));
+    	s.addAnimal(new Animal(543789,"George",AnimalType.BIRD,2,"αμα σου αρεσουν τα τραγουδια ειμαι η τελεια συντροφια"));
+    	s.addAnimal(new Animal(123456,"Lulu",AnimalType.RABBIT,1,"ενα χαριτομενο κουνελακι που ψαχνει το παντοτινο της σπιτι"));
+    	s.addAnimal(new Animal(123908,"Ricky",AnimalType.BIRD,2,"ειμαι ο Ricky το ομορφο παπαγαλακι"));
+    	s.addAnimal(new Animal(234567,"Roberto",AnimalType.DOG,7,"ο ιδανικος προστατης"));
+    	s.addAnimal(new Animal(908678,"Handes",AnimalType.DOG,4,"τρυφερος και φιλικος προς τα παιδια"));
+    	s.addAnimal(new Animal(654789,"Fivos",AnimalType.RABBIT,3,"το ευαισθητο κουνελι που θελει αγκαλιες"));
     	
     	//Default χρηστες
     	s.addUser(new Vet("vetp","25135","Panagiota", "Paschali", "6952520987", "vetp@gmail.com"));

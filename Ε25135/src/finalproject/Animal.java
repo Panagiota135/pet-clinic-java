@@ -5,12 +5,12 @@ public class Animal implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private int id;
 	private String name;
-	private String animaltype;
+	private AnimalType animaltype;
 	private int age;
 	private String description;
 	MedicalRecord m = new MedicalRecord();
 	
-	Animal(int id,String name, String animaltype, int age, String description){
+	Animal(int id,String name, AnimalType animaltype, int age, String description){
 		this.setId(id);
 		this.setName(name);
 		this.setAnimalType(animaltype);
@@ -19,8 +19,8 @@ public class Animal implements Serializable {
 	}
 	//Setters και Getters της κλασης 
 	public void setId(int id) {
-		if (id<1000) {// ελεγχος εγκυρότητας για id
-				throw new IllegalArgumentException("το id θα πρεπει να εχει τουλαχιστον 4 ψηφια");
+		if (id<100000) {// ελεγχος εγκυρότητας για id
+				throw new IllegalArgumentException("το id θα πρεπει να εχει τουλαχιστον 6 ψηφια");
 			}
 		this.id=id;
 	}
@@ -38,13 +38,13 @@ public class Animal implements Serializable {
 		return this.name;
 	}
 	
-	public void setAnimalType(String animaltype) {// ελεγχος εγκυρότητας για τυπο ζωου
-		if(!animaltype.equals("DOG") && !animaltype.equals("CAT") && !animaltype.equals("BIRD") && !animaltype.equals("RABBIT")){
-			throw new IllegalArgumentException("το ζωο μπορει να ειναι μονο:DOG,CAT,BIRD,RABBIT");		
+	public void setAnimalType(AnimalType animaltype) {
+		if(animaltype==null) {//ο ελεγχος γινεται μονο για null επειδη η animaltype ειναι τυπου enum  
+			throw new IllegalArgumentException("το ζωο μπορει δεν μπορει να ειναι null");		
 		}
 		this.animaltype=animaltype;
 	}
-	public String getAnimalType() {
+	public AnimalType getAnimalType() {
 		return this.animaltype;
 	}
 	
