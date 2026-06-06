@@ -1,6 +1,6 @@
 package finalproject;
-import java.io.Serializable;
-public enum ApplicationStatus implements Serializable{
+
+public enum ApplicationStatus {
 	    PENDING,
 	    APPROVED,
 	    REJECTED

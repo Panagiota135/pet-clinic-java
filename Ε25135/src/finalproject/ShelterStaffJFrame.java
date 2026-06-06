@@ -141,15 +141,20 @@ public class ShelterStaffJFrame extends JFrame {
 	    model.setRowCount(0); 
 	    
 	    
-	    for (Animal animal : shelter.getAnimallist()) {
-	        Object[] rowData = {
-	            animal.getId(),
-	            animal.getName(),
-	            animal.getAnimaltype(),
-	            animal.getAge()
-	        };
-	        model.addRow(rowData); 
-	    }
+	    try {
+			for (Animal animal : shelter.getAnimallist()) {
+			    Object[] rowData = {
+			        animal.getId(),
+			        animal.getName(),
+			        animal.getAnimaltype(),
+			        animal.getAge()
+			    };
+			    model.addRow(rowData); 
+			}
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 
 	

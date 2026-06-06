@@ -1,7 +1,5 @@
 package finalproject;
-
 import java.io.Serializable;
-
 public class Vet extends User implements Serializable {
     
     private static final long serialVersionUID = 1L;
