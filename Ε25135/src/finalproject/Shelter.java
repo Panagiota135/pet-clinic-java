@@ -168,33 +168,38 @@ public class Shelter implements Serializable {
     //         SERIALIZATION & DEFAULTS
     // ==========================================
     
-    // Μέθοδος για δημιουργία shelter με default τιμές
+ // Μέθοδος για δημιουργία shelter με default τιμές
     private static Shelter createDefaultShelter() {
-        Shelter s = new Shelter("Happy Paws", "2109934560", "Pracsitelous 120");
+        // Δημιουργία του τοπικού αντικειμένου s
+        Shelter s = new Shelter("Frodida", "2109934560", "Pireaus 50");
         
-        // Προσθήκη 10 διαφορετικών κατοικιδίων
+        // Προσθήκη 10 διαφορετικών κατοικιδίων (Χρήση μόνο DOG, CAT, BIRD με βάση το Enum)
         s.addAnimal(new Animal(289043, "John", AnimalType.DOG, 9, "κοινωνικός και φιλικός σκύλος"));
         s.addAnimal(new Animal(111333, "Heathcliff", AnimalType.CAT, 3, "μια ναζιάρικη γατούλα"));
         s.addAnimal(new Animal(927508, "Foxy", AnimalType.CAT, 1, "θα αγαπήσεις εμένα και το πορτοκαλί τρίχωμά μου"));
         s.addAnimal(new Animal(333111, "Odile", AnimalType.CAT, 1, "ένα γατάκι έτοιμο για χάδια"));
         s.addAnimal(new Animal(543789, "George", AnimalType.BIRD, 2, "άμα σου αρέσουν τα τραγούδια είμαι η τέλεια συντροφιά"));
-        s.addAnimal(new Animal(123456, "Lulu", AnimalType.RABBIT, 1, "ένα χαριτωμένο κουνελάκι που ψάχνει το παντοτινό του σπίτι"));
+        s.addAnimal(new Animal(123456, "Lulu", AnimalType.CAT, 1, "ένα χαριτωμένο γατάκι που ψάχνει το παντοτινό του σπίτι"));
         s.addAnimal(new Animal(123908, "Ricky", AnimalType.BIRD, 2, "είμαι ο Ricky το όμορφο παπαγαλάκι"));
         s.addAnimal(new Animal(234567, "Roberto", AnimalType.DOG, 7, "ο ιδανικός προστάτης"));
         s.addAnimal(new Animal(908678, "Handes", AnimalType.DOG, 4, "τρυφερός και φιλικός προς τα παιδιά"));
-        s.addAnimal(new Animal(654789, "Fivos", AnimalType.RABBIT, 3, "το ευαίσθητο κουνέλι που θέλει αγκαλιές"));
+        s.addAnimal(new Animal(654789, "Fivos", AnimalType.DOG, 3, "ένας σκύλος που θέλει πολλές αγκαλιές"));
         
-        // Default χρήστες
-        s.addUser(new Vet("vetp", "25135", "Panagiota", "Paschali", "6952520987", "vetp@gmail.com"));
-        s.addUser(new Vet("vetz", "25043", "Zoi", "Daskalaki", "6953530231", "vetz@gmail.com"));
-        s.addUser(new Adopter("adopterk", "90909", "Kaliopi", "Kotsira", "6988821211", "adopterk@gmail.com", "Gerakioy 20", 19, "αγαπάει τις γάτες"));
-        s.addUser(new Adopter("adopterm", "123456", "Michalis", "Daskalakis", "6941234567", "adopterm@gmail.com", "Kimothois 21", 22, "ενδιαφέρεται για τους παπαγαλους"));
-        s.addUser(new ShelterStaff("staffm", "767689", "Maria", "Androulaki", "6931011239", "shelterstaffm@gmail.com"));
+        // Προσθήκη Κτηνιάτρων (Vet) - Χρήση του αντικειμένου s αντί για this
+        s.addUser(new Vet("vetp", "1234567890", "Panagiota", "Paschali", "6952520987", "vetp@gmail.com"));
+        s.addUser(new Vet("vetz", "1234567890", "Zoi", "Daskalaki", "6953530231", "vetz@gmail.com"));
+
+        // Προσθήκη Προσωπικού (ShelterStaff)
+        s.addUser(new ShelterStaff("staffm", "1234567890", "Maria", "Androulaki", "6931011239", "shelterstaffm@gmail.com"));
+
+        
+        s.addUser(new Adopter("adopterk", "1234567890", "Kaliopi", "Kotsira", "6988821211", "adopterk@gmail.com","Sofokleous 20",24,"Student"));
+        s.addUser(new Adopter("adopterm", "1234567890", "Michalis", "Daskalakis", "6941234567", "adopterm@gmail.com","Prachitelous 25",26,"Lawyer"));
+        
+        System.out.println("Default users and animals created successfully!");
         
         return s;
     }
-    
-  
  // Αποθήκευση δεδομένων σε αρχείο .ser 
     public void saveData() {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("pet_adoption_data.ser"))) {
@@ -217,4 +222,5 @@ public class Shelter implements Serializable {
             return createDefaultShelter(); // Επιστρέφει έτοιμο το καταφύγιο με τα 10 ζώα και 5 χρήστες
         }
     }
+}
     

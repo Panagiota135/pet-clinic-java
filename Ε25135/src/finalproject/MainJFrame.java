@@ -22,11 +22,18 @@ public class MainJFrame extends JFrame {
     /**
      * Launch the application.
      */
+    /**
+     * Launch the application.
+     */
     public static void main(String[] args) {
         EventQueue.invokeLater(new Runnable() {
             public void run() {
                 try {
-                    // Default κλήση για το WindowBuilder 
+                  
+                    if (Main.getMyShelter() == null) {
+                        Main.setMyShelter(Shelter.loadData());
+                    }
+                    
                     MainJFrame frame = new MainJFrame();
                     frame.setVisible(true);
                 } catch (Exception e) {
