@@ -8,11 +8,8 @@ public abstract class User implements Serializable{
 	private String lastname;
 	private String phonenumber;
 	private String email;
-<<<<<<< HEAD
-	 public User(String username,String password,String name,String lastname,String phonenumber,String email) {
-=======
+
 	public User(String username,String password,String name,String lastname,String phonenumber,String email) {
->>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
 		this.setUsername(username);
 		this.setPassword(password);
 		this.setName(name);

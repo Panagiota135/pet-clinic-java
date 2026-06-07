@@ -13,23 +13,31 @@ public class VetJframe extends JFrame {
     private static final long serialVersionUID = 1L;
     private JTable tableAnimals;
     private DefaultTableModel tableModel;
-    private JTextField txtType;       // π.χ. "Vaccination" ή "Surgery"
-    private JTextField txtDescription;// π.χ. "Prevention" ή "Routine checkup"
+    private JTextField txtType;        // π.χ. "Vaccination" ή "Surgery"
+    private JTextField txtDescription; // π.χ. "Prevention" ή "Routine checkup"
     private JTextField txtName;        // π.χ. "Rabies vaccine" ή "Sterilization"
     private JLabel lblSelectedAnimal;
     private Animal selectedAnimal = null;
+    
+    // Πεδία για τη διατήρηση των αντικειμένων 
+    private Shelter shelter;
+    private Vet currentVet;
 
-    public VetJframe() {
-        setTitle("Medical file");
+   
+    public VetJframe(Shelter shelter, Vet currentVet) {
+        this.shelter = shelter;
+        this.currentVet = currentVet;
+
+        setTitle("Medical File Management - Logged in as: " + currentVet.getName() + " " + currentVet.getLastname());
         setSize(850, 500);
         setLocationRelativeTo(null); // Κεντράρισμα στην οθόνη
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); // Διορθώθηκε για να μην κρασάρει η Main
         getContentPane().setLayout(new BorderLayout(10, 10));
 
         // --- 1. ΠΑΝΩ ΜΕΡΟΣ: Τίτλος και Κουμπί Επιστροφής ---
         JPanel topPanel = new JPanel(new BorderLayout());
         topPanel.setBackground(new Color(70, 130, 180));
-        JLabel lblTitle = new JLabel("Medical File Management", JLabel.LEFT);
+        JLabel lblTitle = new JLabel(" Medical File Management", JLabel.LEFT);
         lblTitle.setForeground(Color.WHITE);
         lblTitle.setFont(new Font("Arial", Font.BOLD, 18));
         topPanel.add(lblTitle, BorderLayout.WEST);
@@ -66,7 +74,7 @@ public class VetJframe extends JFrame {
         rightPanel.setPreferredSize(new Dimension(350, 400));
 
         // 1η Γραμμή: Ένδειξη επιλεγμένου ζώου
-        lblSelectedAnimal = new JLabel("Select an animal");
+        lblSelectedAnimal = new JLabel("Select an animal from the table");
         lblSelectedAnimal.setFont(new Font("Arial", Font.ITALIC, 12));
         lblSelectedAnimal.setForeground(Color.RED);
         rightPanel.add(lblSelectedAnimal);
@@ -93,7 +101,7 @@ public class VetJframe extends JFrame {
         rightPanel.add(row4);
 
         // 5η Γραμμή: Κουμπί
-        JButton btnAddEntry = new JButton("Registered to medical history");
+        JButton btnAddEntry = new JButton("Register to medical history");
         btnAddEntry.setBackground(new Color(46, 139, 87));
         btnAddEntry.setForeground(Color.WHITE);
         rightPanel.add(btnAddEntry);
@@ -101,7 +109,7 @@ public class VetJframe extends JFrame {
         getContentPane().add(rightPanel, BorderLayout.EAST);
         
         // ==========================================
-        //                LISTENERS (ΕΝΕΡΓΕΙΕΣ)
+        //             LISTENERS (ΕΝΕΡΓΕΙΕΣ)
         // ==========================================
 
         // Listener 1: Όταν ο κτηνίατρος κάνει κλικ πάνω σε μια γραμμή του πίνακα
@@ -111,8 +119,8 @@ public class VetJframe extends JFrame {
                 // Παίρνουμε το ID του ζώου από την πρώτη στήλη (στήλη 0)
                 int animalId = (int) tableAnimals.getValueAt(selectedRow, 0);
                 
-                // Ψάχνουμε το ζώο στη λίστα του καταφυγίου με βάση το ID (Διορθώθηκε το getAnimalList)
-                for (Animal a : Main.getMyShelter().getAnimallist()) {
+                // Ψάχνουμε το ζώο στη λίστα του καταφυγίου με βάση το ID 
+                for (Animal a : shelter.getAnimalList()) {
                     if (a.getId() == animalId) {
                         selectedAnimal = a;
                         lblSelectedAnimal.setText("Selected: " + a.getName() + " (ID: " + a.getId() + ")");
@@ -123,7 +131,7 @@ public class VetJframe extends JFrame {
             }
         });
 
-        // Listener 2: Κουμπί Καταχώρησης Ιατρικής Πράξης (Δηλώνεται σωστά ΜΙΑ φορά στον Constructor)
+        // Listener 2: Κουμπί Καταχώρησης Ιατρικής Πράξης
         btnAddEntry.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -141,26 +149,19 @@ public class VetJframe extends JFrame {
                     return;
                 }
 
-                // Εύρεση του Vet (Διορθώθηκε το getUserList)
-                Vet currentVet = null;
-                for (User u : Main.getMyShelter().getUserlist()) {
-                    if (u instanceof Vet) {
-                        currentVet = (Vet) u;
-                        break;
-                    }
-                }
-
-                // Πολυμορφική δημιουργία αντικειμένου (Διορθώθηκε το getMedicalRecord)
+                // Πολυμορφική δημιουργία αντικειμένου 
                 if (type.equalsIgnoreCase("Vaccination")) {
                     Vaccination newVac = new Vaccination(new Date(), desc, currentVet, name);
-                    selectedAnimal.getMedicalrecord().addEntry(newVac);
+                    selectedAnimal.getMedicalRecord().addEntry(newVac);
+                    shelter.saveData(); // Αυτόματη αποθήκευση των νέων δεδομένων στο αρχείο
                     JOptionPane.showMessageDialog(VetJframe.this, "Vaccination successfully registered for " + selectedAnimal.getName() + "!");
                 } else if (type.equalsIgnoreCase("Surgery")) {
                     Surgery newSurg = new Surgery(new Date(), desc, currentVet, name);
-                    selectedAnimal.getMedicalrecord().addEntry(newSurg);
+                    selectedAnimal.getMedicalRecord().addEntry(newSurg);
+                    shelter.saveData(); // Αυτόματη αποθήκευση
                     JOptionPane.showMessageDialog(VetJframe.this, "Surgery successfully registered for " + selectedAnimal.getName() + "!");
                 } else {
-                    JOptionPane.showMessageDialog(VetJframe.this, "Please enter Vaccination or Surgery", "Wrong entry type", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(VetJframe.this, "Please enter 'Vaccination' or 'Surgery'", "Wrong entry type", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
 
@@ -182,13 +183,14 @@ public class VetJframe extends JFrame {
         });
     }
 
-    // Μέθοδος που γεμίζει ή ανανεώνει τον πίνακα με τα τρέχοντα ζώα (Καθαρίστηκε πλήρως)
+    // Μέθοδος που γεμίζει ή ανανεώνει τον πίνακα με τα τρέχοντα ζώα (Διορθώθηκε σε camelCase)
     private void refreshTable() {
+        if (shelter == null) return;
+        
         tableModel.setRowCount(0); // Καθαρίζουμε τον πίνακα
-        ArrayList<Animal> animals = Main.getMyShelter().getAnimallist(); // Διορθώθηκε το getAnimalList
+        ArrayList<Animal> animals = shelter.getAnimalList(); 
         for (Animal a : animals) {
-            // Διορθώθηκε το getAnimalType
-            Object[] rowData = {a.getId(), a.getName(), a.getAnimaltype(), a.getAge()};
+            Object[] rowData = {a.getId(), a.getName(), a.getAnimalType(), a.getAge()};
             tableModel.addRow(rowData);
         }
     }

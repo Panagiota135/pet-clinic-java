@@ -9,169 +9,119 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 public class Shelter implements Serializable {
-<<<<<<< HEAD
-    
+
     private static final long serialVersionUID = 1L;
+    
+    // Λίστες για την αποθήκευση των δεδομένων (Διορθώθηκαν σε camelCase)
+    private ArrayList<User> userList = new ArrayList<>();
+    private ArrayList<Animal> animalList = new ArrayList<>();
+    private ArrayList<AdoptionApplication> applicationList = new ArrayList<>();
     
     private String name;
     private String phonenumber;
     private String address;
-    
-    // Λίστες για την αποθήκευση των δεδομένων (private με getters/setters) 
-    private ArrayList<User> userlist = new ArrayList<>();
-    private ArrayList<Animal> animallist = new ArrayList<>();
-    private ArrayList<AdoptionApplication> applicationlist = new ArrayList<>();
-    
-    // Constructor 
+
     public Shelter(String name, String phonenumber, String address) {
         this.setName(name);
         this.setPhonenumber(phonenumber);
         this.setAddress(address);
     }
-    
-    // Getters και Setters για τα πεδία [cite: 77]
+
+    // ==========================================
+    //           SETTERS & GETTERS
+    // ==========================================
+
     public String getName() {
         return this.name;
     }
+
     public void setName(String name) {
+        if (name == null || name.trim().isEmpty()) { // Έλεγχος εγκυρότητας ονόματος
+            throw new IllegalArgumentException("Το name δεν πρέπει να είναι κενό");
+        }
         this.name = name;
     }
+
     public String getPhonenumber() {
         return this.phonenumber;
     }
+
     public void setPhonenumber(String phonenumber) {
+        if (phonenumber == null || phonenumber.trim().isEmpty()) { // Έλεγχος εγκυρότητας για τηλέφωνο
+            throw new IllegalArgumentException("Ο αριθμός τηλεφώνου δεν πρέπει να είναι κενός");
+        }
+        if (!phonenumber.matches("\\d{10}")) {
+            throw new IllegalArgumentException("Ο αριθμός θα πρέπει να έχει ακριβώς 10 ψηφία");
+        }
         this.phonenumber = phonenumber;
     }
+
     public String getAddress() {
         return this.address;
     }
-    public void setAddress(String address) {
+
+    public void setAddress(String address) { // Έλεγχος εγκυρότητας για διεύθυνση
+        if (address == null || address.trim().isEmpty()) {
+            throw new IllegalArgumentException("Η διεύθυνση δεν πρέπει να είναι κενή");
+        }
         this.address = address;
     }
     
-    // Getters και Setters για τις λίστες 
-    public ArrayList<User> getUserlist() {
-        return userlist;
+    // Getters και Setters για τις λίστες (Επιστρέφουν αντίγραφο για ασφάλεια δεδομένων)
+    public ArrayList<User> getUserList() {
+        return new ArrayList<>(userList);
     }
-    public void setUserlist(ArrayList<User> userlist) {
-        this.userlist = userlist;
-    }
-    public ArrayList<Animal> getAnimallist() {
-        return animallist;
-    }
-    public void setAnimallist(ArrayList<Animal> animallist) {
-        this.animallist = animallist;
-    }
-    public ArrayList<AdoptionApplication> getApplicationlist() {
-        return applicationlist;
-    }
-    public void setApplicationlist(ArrayList<AdoptionApplication> applicationlist) {
-        this.applicationlist = applicationlist;
-    }
-    
-    // Μέθοδος για την προσθήκη νέου χρήστη στη λίστα 
-=======
 
-	private static final long serialVersionUID = 1L;
-	private String name;
-	private String phonenumber;
-	private String address;
-	public Shelter(String name, String phonenumber,String address) {
-		this.setName(name);
-		this.setPhonenumber(phonenumber);
-		this.setAddress(address);
-	}
-	//Getters και Setters για τα πεδια
-	public String getName() {
-		return this.name;
-	}
-	public void setName(String name) {
-		if (name==null || name.trim().isEmpty()) {// ελεγχος εγκυρότητας ονοματος
-			throw new IllegalArgumentException("το name δεν πρεπει να ειναι κενο");
-			}
-		this.name = name;
-	}
-	public String getPhonenumber() {
-		return this.phonenumber;
-	}
-	public void setPhonenumber(String phonenumber) {
-		if (phonenumber==null || phonenumber.trim().isEmpty()) {// ελεγχος εγκυρότητας για τηλεφώνο
-			throw new IllegalArgumentException("ο αριθμος τηλεφωνου δεν πρεπει να ειναι κενος");
-		}
-		if (!phonenumber.matches("\\d{10}")) {
-			throw new IllegalArgumentException("ο αριθμος θα πρεπει να εχει 10 ακριβως στοιχεια");
-		}
-		this.phonenumber = phonenumber;
-	}
-	public String getAddress() {
-		return this.address;
-	}
-	public void setAddress(String address) {// ελεγχος εγκυρότητας για διευθυνση
-		if (address==null || address.trim().isEmpty()) {
-			throw new IllegalArgumentException("η διευθυνση δεν πρεπει να ειναι κενη");
-		}
-		this.address = address;
-	}
-	//Λιστες για την  προσωρινη αποθηκευση δεδομενων
-	private ArrayList<User> userlist = new ArrayList<>();
-	private ArrayList<Animal> animallist = new ArrayList<>();
-	private ArrayList<AdoptionApplication> applicationlist = new ArrayList<>();
-	
-	//Getters και Setters για τις λιστες
-	public ArrayList<User> getUserlist() {
-		return new ArrayList<>(userlist);
-	}
-	public void setUserlist(ArrayList<User> userlist) {
-		if(userlist==null) {// null check για την λιστα χρηστών
-			throw new IllegalArgumentException("η λιστα χρηστων δεν μπορει να ειναι κενη");
-		}
-		this.userlist = new ArrayList<>(userlist);//στελνουμε πισω ενα αντιγραφο  της λιστας
-	}
-	public ArrayList<Animal> getAnimallist() {
-		return new ArrayList<>(animallist);
-	}
-	public void setAnimallist(ArrayList<Animal> animallist) {
-		if(animallist==null) {// null check για την λιστα ζωων
-			throw new IllegalArgumentException("η λιστα ζωων δεν μπορει να ειναι κενη");
-		}
-		this.animallist = new ArrayList<>(animallist);//στελνουμε πισω ενα αντιγραφο  της λιστας
-	}
-	public ArrayList<AdoptionApplication> getApplicationlist() {
-		return new ArrayList<>(applicationlist);
-	}
-	public void setApplicationlist(ArrayList<AdoptionApplication> applicationlist) {
-		if(applicationlist==null) {// null check για την λιστα αιτησεων 
-			throw new IllegalArgumentException("η λιστα αιτησεων δεν μπορει να ειναι κενη");
-		}
-		this.applicationlist = new ArrayList<>(applicationlist);//στελνουμε πισω ενα αντιγραφο  της λιστας
-	}
-	// Μέθοδος για την προσθήκη νέου χρήστη στη λίστα
->>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
+    public void setUserList(ArrayList<User> userList) {
+        if (userList == null) {
+            throw new IllegalArgumentException("Η λίστα χρηστών δεν μπορεί να είναι κενή");
+        }
+        this.userList = new ArrayList<>(userList);
+    }
+
+    public ArrayList<Animal> getAnimalList() {
+        return new ArrayList<>(animalList);
+    }
+
+    public void setAnimalList(ArrayList<Animal> animalList) {
+        if (animalList == null) {
+            throw new IllegalArgumentException("Η λίστα ζώων δεν μπορεί να είναι κενή");
+        }
+        this.animalList = new ArrayList<>(animalList);
+    }
+
+    public ArrayList<AdoptionApplication> getApplicationList() {
+        return new ArrayList<>(applicationList);
+    }
+
+    public void setApplicationList(ArrayList<AdoptionApplication> applicationList) {
+        if (applicationList == null) {
+            throw new IllegalArgumentException("Η λίστα αιτήσεων δεν μπορεί να είναι κενή");
+        }
+        this.applicationList = new ArrayList<>(applicationList);
+    }
+
+    // ==========================================
+    //          ΕΠΙΧΕΙΡΗΜΑΤΙΚΗ ΛΟΓΙΚΗ
+    // ==========================================
+
+    // Μέθοδος για την προσθήκη νέου χρήστη στη λίστα
     public void addUser(User newUser) {
-        for (User u : userlist) {
+        for (User u : userList) {
             if (u.getUsername().equals(newUser.getUsername())) {
                 System.out.println("Username already exists");
                 return; 
             }
         }
-        userlist.add(newUser);
+        userList.add(newUser);
         System.out.println("User added successfully.");
-<<<<<<< HEAD
     }
 
-    // Μέθοδος για την αναζήτηση χρήστη κατά το Login 
-    public User loginCheck(String username, int password) {
-        for (User u : userlist) {
-            if (u.getUsername().equals(username) && u.getPassword().equals(password)) {
-                return u; 
-=======
-    }
     // Μέθοδος για την αναζήτηση χρήστη κατά το Login
     public User loginCheck(String username, String password) {
-        for (User u : userlist) {// Αν βρούμε χρήστη με αυτό το username και password
+        for (User u : userList) {
             if (u.getUsername().equals(username) && password.equals(u.getPassword())) {
-                return u; // Επιστρέφει το αντικείμενο του χρήστη
->>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
+                return u; 
             }
         }
         return null; 
@@ -179,85 +129,32 @@ public class Shelter implements Serializable {
     
     // Μέθοδος για την προσθήκη νέου ζώου στο καταφύγιο 
     public void addAnimal(Animal newAnimal) {
-        animallist.add(newAnimal);
+        animalList.add(newAnimal);
         System.out.println("Animal added to the list.");
     }
 
     // Μέθοδος για τη διαγραφή ενός ζώου 
     public void removeAnimal(Animal animal) {
-        animallist.remove(animal);
+        animalList.remove(animal);
         System.out.println("Animal off list.");
     }
     
     // Μέθοδος υποβολής αίτησης υιοθεσίας 
     public void submitApplication(AdoptionApplication newApp) {
-        for (AdoptionApplication app : applicationlist) {
-            // Αν το username του αιτούντος ταιριάζει με το username της νέας αίτησης
-            if (app.getAdopter().getUsername().equals(newApp.getAdopter().getUsername()) && app.getStatus()==ApplicationStatus.PENDING) {
-                System.out.println("Error : You already have applicated!");
+        for (AdoptionApplication app : applicationList) {
+            if (app.getAdopter().getUsername().equals(newApp.getAdopter().getUsername()) && app.getStatus() == ApplicationStatus.PENDING) {
+                System.out.println("Error: You already have a pending application!");
                 return; // Ακυρώνεται η υποβολή
             }
         }
-        // Αν δεν έχει άλλη αίτηση, προστίθεται κανονικά
-        	applicationlist.add(newApp);
+        applicationList.add(newApp);
         System.out.println("Successfully applicated");
-    }
-    
-    //μεθοδος για δημιουργια shelter με default τιμες
-    private static Shelter createDefaultShelter() {
-    	Shelter s = new Shelter("Happy Paws","2109934560","Pracsitelous 120");
-    	
-    	//προσθηκη 10 διαφορετικων κατοικιδιων
-    	s.addAnimal(new Animal(289043,"John",AnimalType.DOG,9,"κοινωνικος και φιλικος σκυλος"));
-    	s.addAnimal(new Animal(111333,"Heathcliff",AnimalType.CAT,3,"μια ναζιαρικη γατουλα"));
-    	s.addAnimal(new Animal(927508,"Foxy",AnimalType.CAT,1,"θα αγαπησεις εμενα και το πορτοκαλι τριχωμα μου"));
-    	s.addAnimal(new Animal(333111,"Odile",AnimalType.CAT,1,"ενα γατακι ετοιμο για χαδια"));
-    	s.addAnimal(new Animal(543789,"George",AnimalType.BIRD,2,"αμα σου αρεσουν τα τραγουδια ειμαι η τελεια συντροφια"));
-    	s.addAnimal(new Animal(123456,"Lulu",AnimalType.RABBIT,1,"ενα χαριτομενο κουνελακι που ψαχνει το παντοτινο της σπιτι"));
-    	s.addAnimal(new Animal(123908,"Ricky",AnimalType.BIRD,2,"ειμαι ο Ricky το ομορφο παπαγαλακι"));
-    	s.addAnimal(new Animal(234567,"Roberto",AnimalType.DOG,7,"ο ιδανικος προστατης"));
-    	s.addAnimal(new Animal(908678,"Handes",AnimalType.DOG,4,"τρυφερος και φιλικος προς τα παιδια"));
-    	s.addAnimal(new Animal(654789,"Fivos",AnimalType.RABBIT,3,"το ευαισθητο κουνελι που θελει αγκαλιες"));
-    	
-    	//Default χρηστες
-    	s.addUser(new Vet("vetp","25135","Panagiota", "Paschali", "6952520987", "vetp@gmail.com"));
-    	s.addUser(new Vet("vetz","25043","Zoi","Daskalaki", "6953530231","vetzgmail.com"));
-    	s.addUser(new Adopter("adopterk","90909","Kaliopi","Kotsira","6988821211","adopterk@gmail.com","Gerakioy 20",19,"αγαπαει τισ γατες"));
-    	s.addUser(new Adopter("adopterm","123456","Michalis","Daskalakis","6941234567","adopterm@gmail.com","Kimothois 21",22,"ενδιαφερεται για τους παπαγαλους"));
-    	s.addUser(new ShelterStaff("staffm","767689","Maria","Androulaki","6931011239","shelterstaffm@gmail.com"));
-    	
-    	return s;
-    }
-    
-    
-    public void saveData() {
-        
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("shelter_data.dat"))) {
-            
-            oos.writeObject(this); 
-            System.out.println("Data saved");
-            
-        } catch (IOException e) {
-            System.out.println("Error saving file " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
-    public static Shelter loadData() {
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("shelter_data.dat"))) {
-            
-            Shelter loadedShelter = (Shelter) ois.readObject();
-            System.out.println("Data loaded succesfully!");
-            return loadedShelter;
-            
-        } catch (IOException | ClassNotFoundException e) {
-            return createDefaultShelter();
-        }
     }
     
     // Μέθοδος έγκρισης αίτησης και αυτόματης απόρριψης των υπολοίπων για το ίδιο ζώο 
     public void approveApplication(AdoptionApplication approvedApp) {
         approvedApp.setStatus(ApplicationStatus.APPROVED); 
-        for (AdoptionApplication app : applicationlist) {
+        for (AdoptionApplication app : applicationList) {
             if (app != approvedApp && app.getAnimal().equals(approvedApp.getAnimal())) {
                 if (app.getStatus() == ApplicationStatus.PENDING) {
                     app.setStatus(ApplicationStatus.REJECTED);
@@ -266,77 +163,58 @@ public class Shelter implements Serializable {
         }
         System.out.println("Application approved. Other applications for this animal were rejected.");
     } 
-<<<<<<< HEAD
-    
-    // Μέθοδος Deserialization (Φόρτωση) 
-    public static Shelter load(String filename) {
-        try (FileInputStream fileIn = new FileInputStream(filename);
-             ObjectInputStream objectIn = new ObjectInputStream(fileIn)) {
-            
-            Shelter loadedShelter = (Shelter) objectIn.readObject();
-            System.out.println("Successful load");
-            return loadedShelter;
-            
-        } catch (IOException e) {
-            System.out.println("File (" + filename + ") wasn't found. Initializing new storage...");
-            return null; 
-            
-        } catch (ClassNotFoundException e) {
-            System.out.println("Class structure mismatch: " + e.getMessage());
-            return null;
-        }
-    }
-    
-    // Μέθοδος Serialization (Αποθήκευση) [cite: 44, 53]
-    public void save(String filename) {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename))) {
-            oos.writeObject(this); 
-            System.out.println("Data successfully saved in " + filename);
-        } catch (IOException e) {
-            System.out.println("Data can't be saved: " + e.getMessage());
-        }
-    }
-    
-        public void hardcodeddata() {
-        // 1. Vets 
-        Vet vet1 = new Vet("vetp", "25135", "Panagiota", "Paschali","6952522222", "vetp@gmail.com");
-        Vet vet2 = new Vet("vetz", "25043", "Zoi", "Daskalaki", "6953533333", "vetz@gmail.com");
-        this.addUser(vet1);
-        this.addUser(vet2);
-        
-        // 2. Shelter Staff 
-        ShelterStaff admin = new ShelterStaff("admin", "25001", "Rafailia", "Chatzi", "6951511111", "adminr@gmail.com");
-        this.addUser(admin);
-        
-        // 3. Adopters 
-        Adopter user1 = new Adopter("user1", "5555", "Aggelos", "Moutso", "6971112222", "aggelos@gmail.com", "Sofokleous 256", 22, "Student");
-        Adopter user2 = new Adopter("user2", "6666", "Dimitra", "Kalogirou", "6972223333", "dimitra@gmail.com", "Perikleous 23", 39, "Lawyer");
-        this.addUser(user1);
-        this.addUser(user2);    
-        
-        // 4. Animals (Τουλάχιστον 10) 
-        Animal animal1 = new Animal(1, "Rex", AnimalType.DOG, 3);
-        this.addAnimal(animal1);
-        // Παράδειγμα προσθήκης ιατρικών πράξεων μέσω του 1-προς-1 MedicalRecord 
-        animal1.getMedicalrecord().addEntry(new Vaccination(new java.util.Date(), "Annual booster", vet1, "Rabies"));
-        animal1.getMedicalrecord().addEntry(new Surgery(new java.util.Date(), "Routine checkup procedure", vet2, "Sterilization"));
-        
-        Animal animal2 = new Animal(2, "Luna", AnimalType.CAT, 1);
-        this.addAnimal(animal2);
-        animal2.getMedicalrecord().addEntry(new Vaccination(new java.util.Date(), "Prevention", vet2, "Feline Flu Vaccine"));
 
-        this.addAnimal(new Animal(3, "Max", AnimalType.RABBIT, 5));
-        this.addAnimal(new Animal(4, "Bella", AnimalType.CAT, 2));
-        this.addAnimal(new Animal(5, "Charlie", AnimalType.DOG, 4));
-        this.addAnimal(new Animal(6, "Molly", AnimalType.BIRD, 1));
-        this.addAnimal(new Animal(7, "Heathcliff", AnimalType.CAT, 6));
-        this.addAnimal(new Animal(8, "Coco", AnimalType.BIRD, 2));
-        this.addAnimal(new Animal(9, "Ruby", AnimalType.RABBIT, 3));
-        this.addAnimal(new Animal(10, "Bonnie", AnimalType.DOG, 7));
+    // ==========================================
+    //         SERIALIZATION & DEFAULTS
+    // ==========================================
+    
+    // Μέθοδος για δημιουργία shelter με default τιμές
+    private static Shelter createDefaultShelter() {
+        Shelter s = new Shelter("Happy Paws", "2109934560", "Pracsitelous 120");
         
-        System.out.println("Hardcoded data loaded successfully.");
+        // Προσθήκη 10 διαφορετικών κατοικιδίων
+        s.addAnimal(new Animal(289043, "John", AnimalType.DOG, 9, "κοινωνικός και φιλικός σκύλος"));
+        s.addAnimal(new Animal(111333, "Heathcliff", AnimalType.CAT, 3, "μια ναζιάρικη γατούλα"));
+        s.addAnimal(new Animal(927508, "Foxy", AnimalType.CAT, 1, "θα αγαπήσεις εμένα και το πορτοκαλί τρίχωμά μου"));
+        s.addAnimal(new Animal(333111, "Odile", AnimalType.CAT, 1, "ένα γατάκι έτοιμο για χάδια"));
+        s.addAnimal(new Animal(543789, "George", AnimalType.BIRD, 2, "άμα σου αρέσουν τα τραγούδια είμαι η τέλεια συντροφιά"));
+        s.addAnimal(new Animal(123456, "Lulu", AnimalType.RABBIT, 1, "ένα χαριτωμένο κουνελάκι που ψάχνει το παντοτινό του σπίτι"));
+        s.addAnimal(new Animal(123908, "Ricky", AnimalType.BIRD, 2, "είμαι ο Ricky το όμορφο παπαγαλάκι"));
+        s.addAnimal(new Animal(234567, "Roberto", AnimalType.DOG, 7, "ο ιδανικός προστάτης"));
+        s.addAnimal(new Animal(908678, "Handes", AnimalType.DOG, 4, "τρυφερός και φιλικός προς τα παιδιά"));
+        s.addAnimal(new Animal(654789, "Fivos", AnimalType.RABBIT, 3, "το ευαίσθητο κουνέλι που θέλει αγκαλιές"));
+        
+        // Default χρήστες
+        s.addUser(new Vet("vetp", "25135", "Panagiota", "Paschali", "6952520987", "vetp@gmail.com"));
+        s.addUser(new Vet("vetz", "25043", "Zoi", "Daskalaki", "6953530231", "vetz@gmail.com"));
+        s.addUser(new Adopter("adopterk", "90909", "Kaliopi", "Kotsira", "6988821211", "adopterk@gmail.com", "Gerakioy 20", 19, "αγαπάει τις γάτες"));
+        s.addUser(new Adopter("adopterm", "123456", "Michalis", "Daskalakis", "6941234567", "adopterm@gmail.com", "Kimothois 21", 22, "ενδιαφέρεται για τους παπαγαλους"));
+        s.addUser(new ShelterStaff("staffm", "767689", "Maria", "Androulaki", "6931011239", "shelterstaffm@gmail.com"));
+        
+        return s;
     }
-=======
-   
->>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
-}	
+    
+  
+ // Αποθήκευση δεδομένων σε αρχείο .ser 
+    public void saveData() {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("pet_adoption_data.ser"))) {
+            oos.writeObject(this); 
+            System.out.println("Data saved successfully.");
+        } catch (IOException e) {
+            System.out.println("Error saving file: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    // Φόρτωση δεδομένων από το αρχείο .ser
+    public static Shelter loadData() {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("pet_adoption_data.ser"))) {
+            Shelter loadedShelter = (Shelter) ois.readObject();
+            System.out.println("Data loaded successfully!");
+            return loadedShelter;
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("No saved data found. Creating a new shelter with default values...");
+            return createDefaultShelter(); // Επιστρέφει έτοιμο το καταφύγιο με τα 10 ζώα και 5 χρήστες
+        }
+    }
+    

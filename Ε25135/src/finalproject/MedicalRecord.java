@@ -2,12 +2,8 @@ package finalproject;
 import java.util.ArrayList;
 import java.io.Serializable;
 
-<<<<<<< HEAD
 public class MedicalRecord implements Serializable {
 
-=======
-public class MedicalRecord implements Serializable {
->>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
     private static final long serialVersionUID = 1L;
     private ArrayList<MedicalEntry> melist = new ArrayList<>();// η λιστα με τις ιατρικες πραξεις
     
@@ -22,16 +18,15 @@ public class MedicalRecord implements Serializable {
     public ArrayList<MedicalEntry> getMelist(){
     	return new ArrayList<>(melist);
     }
-<<<<<<< HEAD
+
+}
 
 	
     
-=======
->>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
-}
-<<<<<<< HEAD
 
 
-=======
 
->>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
+
+
+
+

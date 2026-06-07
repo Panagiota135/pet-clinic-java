@@ -146,12 +146,12 @@ public class AdopterJframe extends JFrame {
         model.setRowCount(0);
         String selectedType = (String) ComboBox.getSelectedItem();
 
-        for (Animal a : shelter.getAnimallist()) {
-            if (selectedType.equals("ALL") || a.getAnimaltype().toString().equals(selectedType)) {
+        for (Animal a : shelter.getAnimalList()) {
+            if (selectedType.equals("ALL") || a.getAnimalType().toString().equals(selectedType)) {
                 Object[] rowData = {
                     a.getId(),
                     a.getName(),
-                    a.getAnimaltype(),
+                    a.getAnimalType(),
                     a.getAge()
                 };
                 model.addRow(rowData);
@@ -165,14 +165,14 @@ public class AdopterJframe extends JFrame {
         DefaultTableModel model = (DefaultTableModel) tablePets.getModel();
         model.setRowCount(0); 
 
-        for (AdoptionApplication app : shelter.getApplicationlist()) {
+        for (AdoptionApplication app : shelter.getApplicationList()) {
             if (app.getAdopter().getUsername().equals(currentUser.getUsername()) && 
                 app.getStatus() == ApplicationStatus.APPROVED) {
                 
                 Object[] rowData = {
                     app.getAnimal().getId(),
                     app.getAnimal().getName(),
-                    app.getAnimal().getAnimaltype(),
+                    app.getAnimal().getAnimalType(),
                     app.getAnimal().getAge()
                 };
                 model.addRow(rowData);
@@ -183,7 +183,7 @@ public class AdopterJframe extends JFrame {
     private void updateApplicationTab(JLabel lblAnimalName, JLabel lblAppStatus) {
         if (shelter == null || currentUser == null) return;
 
-        for (AdoptionApplication app : shelter.getApplicationlist()) {
+        for (AdoptionApplication app : shelter.getApplicationList()) {
             if (app.getAdopter().getUsername().equals(currentUser.getUsername())) {
                 lblAnimalName.setText("Animal Name: " + app.getAnimal().getName());
                 lblAppStatus.setText("Application Status: " + app.getStatus());

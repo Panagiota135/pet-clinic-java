@@ -8,11 +8,8 @@ public class Adopter extends User  implements Serializable{
 	private String address;
 	private int age;
 	private String profile;
-<<<<<<< HEAD
+
     public Adopter(String username,String password,String name,String lastname,String phonenumber,String email,String address,int age,String profile) {
-=======
-	public Adopter(String username,String password,String name,String lastname,String phonenumber,String email,String address,int age,String profile) {
->>>>>>> branch 'master' of https://github.com/Panagiota135/FinalProject.git
 		super(username,password,name,lastname,phonenumber,email);
 		this.setAddress(address);
 		this.setAge(age);
